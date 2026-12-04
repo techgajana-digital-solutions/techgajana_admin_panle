@@ -206,6 +206,7 @@ function ServicesMonitoringContent() {
       setDeleteTarget(null);
       await loadData();
     } catch (err) {
+      setDeleteTarget(null);
       setToast({
         type: "error",
         text:

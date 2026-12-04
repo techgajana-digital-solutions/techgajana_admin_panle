@@ -55,6 +55,14 @@ export default function LoginPage() {
     }
   }, [loading, user, router]);
 
+  useEffect(() => {
+    if (!error) return;
+    const timer = setTimeout(() => {
+      setError(null);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [error]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);

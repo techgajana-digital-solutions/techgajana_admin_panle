@@ -140,6 +140,7 @@ export default function EventsPage() {
       setDeleteTarget(null);
       await loadData();
     } catch (err) {
+      setDeleteTarget(null);
       setToast({
         type: "error",
         text:
@@ -386,7 +387,7 @@ export default function EventsPage() {
         documentId={deleteTarget?.id ?? ""}
         collectionName={deleteTarget?.collectionName ?? ""}
         deleting={deleting}
-        onCancel={() => setDeleteTarget(null)}
+        onCancel={() => !deleting && setDeleteTarget(null)}
         onConfirm={() => void handleConfirmDelete()}
       />
     </AdminShell>

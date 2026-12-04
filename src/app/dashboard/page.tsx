@@ -117,6 +117,7 @@ export default function DashboardPage() {
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : "Failed to delete submission.";
+      setDeleteTarget(null);
       setToast({ type: "error", text: msg });
     } finally {
       setDeleting(false);

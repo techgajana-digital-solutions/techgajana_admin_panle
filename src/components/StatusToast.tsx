@@ -1,12 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { AlertCircle, CheckCircle2, X } from "lucide-react";
 
 export interface ToastMessage {
   type: "success" | "error";
   text: string;
 }
+
+const AUTO_DISMISS_MS = 3000;
 
 export function StatusToast({
   toast,
@@ -15,6 +17,19 @@ export function StatusToast({
   toast: ToastMessage | null;
   onDismiss: () => void;
 }) {
+  const onDismissRef = useRef(onDismiss);
+  useEffect(() => {
+    onDismissRef.current = onDismiss;
+  }, [onDismiss]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => {
+      onDismissRef.current();
+    }, AUTO_DISMISS_MS);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
   if (!toast) return null;
 
   const isSuccess = toast.type === "success";
